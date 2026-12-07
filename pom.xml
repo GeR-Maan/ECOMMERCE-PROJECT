@@ -48,6 +48,11 @@
             <artifactId>tomcat-dbcp</artifactId>
             <version>11.0.29</version>
         </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>1.18.48</version>
+        </dependency>
 
         <dependency>
             <groupId>jakarta.servlet</groupId>
