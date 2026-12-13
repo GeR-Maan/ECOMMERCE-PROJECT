@@ -5,12 +5,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import tms.c42onl.ecommerceproject.controller.CommentForm;
 import tms.c42onl.ecommerceproject.dao.CommentDao;
-import tms.c42onl.ecommerceproject.dao.ProductDao;
-import tms.c42onl.ecommerceproject.entity.Buyer;
-import tms.c42onl.ecommerceproject.entity.Comment;
-import tms.c42onl.ecommerceproject.entity.Product;
+import tms.c42onl.ecommerceproject.dto.CommentView;
 import tms.c42onl.ecommerceproject.exception.BuyerNotFoundException;
 import tms.c42onl.ecommerceproject.exception.InvalidCommentException;
 import tms.c42onl.ecommerceproject.exception.ProductNotFoundException;
@@ -42,11 +38,12 @@ public class CommentService {
             throw new ProductNotFoundException();
         }
         log.trace("Comment add: checking text, productId={}", productId);
-        if (text == null || text.isEmpty()) {
+        String cleanText = text == null ? "" : text.strip();
+        if (cleanText.isEmpty()) {
             log.debug("Comment add result: REJECTED, reason=EMPTY_TEXT, productId = {}", productId);
             throw new InvalidCommentException("Комментарий не может быть пустым");
         }
-        if (text.length() > 1000) {
+        if (cleanText.length() > 1000) {
             log.debug("Comment add result: REJECTED, reason=TOO_LONG_TEXT, productId={}", productId);
             throw new InvalidCommentException("Комментарий не может быть длиннее 1000 символов");
         }
@@ -57,10 +54,10 @@ public class CommentService {
         return id;
     }
 
-    @Transactional
-    public List<CommentForm> getComments(Long productId) {
+    @Transactional(readOnly = true)
+    public List<CommentView> getComments(Long productId) {
         log.trace("Comment load: started, productId={}", productId);
-        List<CommentForm> comments = commentDao.findByProductId(productId);
+        List<CommentView> comments = commentDao.findByProductId(productId);
         log.debug("Comments loaded: productId={}, count={}", productId, comments.size());
         return comments;
     }

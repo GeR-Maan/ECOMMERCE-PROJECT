@@ -3,6 +3,7 @@ package tms.c42onl.ecommerceproject.dao;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.stereotype.Repository;
+import tms.c42onl.ecommerceproject.dto.CommentView;
 import tms.c42onl.ecommerceproject.entity.Buyer;
 import tms.c42onl.ecommerceproject.entity.Comment;
 import tms.c42onl.ecommerceproject.entity.Product;
@@ -45,14 +46,16 @@ public class CommentDao {
         return comment.getId();
     }
 
-    public List<Comment> findByProductId(Long productId) {
-        return sessionFactory.getCurrentSession()
+    public List<CommentView> findByProductId(Long productId) {
+        return session()
                 .createQuery("""
-                        select comment from Comment comment
-                        join fetch comment.buyer
-                        where comment.product.id = :productId
-                        order by comment.createdAt desc
-                        """, Comment.class)
+                    select new tms.c42onl.ecommerceproject.dto.CommentView(
+                        c.id, b.authorName, c.text, c.createdAt)
+                    from Comment c
+                    join c.buyer b
+                    where c.product.id = :productId
+                    order by c.createdAt desc, c.id desc
+                    """, CommentView.class)
                 .setParameter("productId", productId)
                 .getResultList();
     }
