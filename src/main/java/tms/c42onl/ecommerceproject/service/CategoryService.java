@@ -20,31 +20,62 @@ public class CategoryService {
     private CategoryDAO categoryDAO;
 
     public List<Category> findAll() {
-        log.trace("Поиск всех категорий");
-        List<Category> all = categoryDAO.findAll();
-        log.debug("Поиск всех категорий завершен. Найдено категорий :{}", all.size());
-        return all;
+        log.trace("Запрос списка всех категорий");
+
+        List<Category> categories = categoryDAO.findAll();
+
+        log.debug("Поиск категорий завершен. Найдено категорий: {}",
+                categories.size());
+
+        return categories;
     }
 
-    public List<Product> findProductsByCategoryIdAndTitle(String title, Long categoryId) {
-        log.trace("Проверка существования категории в базе данных");
-        if(categoryDAO.findById(categoryId).isEmpty()) {
-            log.debug("Фильтрация отклонена: категория не найдена");
-            throw new CategoryNotFoundException(categoryId);
-        }
+    public List<Product> findProductsByCategoryIdAndTitle(
+            String title, Long categoryId) {
+
+        log.trace("Начало проверки параметров фильтрации");
+
+        boolean hasTitle = title != null && !title.isBlank();
 
         List<Product> products;
 
-        log.trace("Категория найдена. Проверка поисковой строки");
-        if(title == null || title.isBlank()) {
-            log.trace("Применение фильтрации только по категории");
-            products = categoryDAO.findProductsByCategoryId(categoryId);
-        } else  {
-            log.trace("Объединение фильтрации по категории с поиском по названию");
-            products =  categoryDAO.findProductsByCategoryIdAndTitle(title, categoryId);
+        if (categoryId == null) {
+
+            log.trace("Категория не выбрана");
+
+            if (hasTitle) {
+                log.trace("Поиск товаров по названию во всех категориях");
+
+                products = categoryDAO.findProductsByTitle(title);
+            } else {
+                log.trace("Параметры фильтрации отсутствуют. Получение всех товаров");
+
+                products = categoryDAO.findAllProducts();
+            }
+
+        } else {
+
+            log.trace("Проверка существования выбранной категории");
+
+            if (categoryDAO.findById(categoryId).isEmpty()) {
+                log.debug("Фильтрация отклонена: категория не найдена");
+
+                throw new CategoryNotFoundException(categoryId);
+            }
+
+            log.trace("Выбранная категория найдена");
+
+            if (hasTitle) {
+                log.trace("Объединение фильтрации по категории с поиском по названию");
+            } else {
+                log.trace("Применение фильтрации только по категории");
+            }
+
+            products = categoryDAO.findProductsByCategoryIdAndTitle(title, categoryId);
         }
 
-        log.debug("Фильтрация завершена. Найдено товаров :{}", products.size());
+        log.debug("Фильтрация завершена. Найдено товаров: {}", products.size());
+
         return products;
     }
 

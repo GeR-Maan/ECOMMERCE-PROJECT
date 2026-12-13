@@ -4,7 +4,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import tms.c42onl.ecommerceproject.entity.Product;
@@ -20,20 +19,18 @@ public class CategoryController {
     private CategoryService categoryService;
 
     @GetMapping
-    public String findAll(Model model) {
-        model.addAttribute("categories", categoryService.findAll());
-        return "categories";
-    }
-
-    @GetMapping("/{categoryId}/products")
-    public String findProductsById(@PathVariable Long categoryId,
+    public String findProductsById(@RequestParam(value = "categoryId", required = false) Long categoryId,
                                    @RequestParam(value = "title", required = false) String title,
                                    Model model) {
+
         List<Product> products = categoryService.findProductsByCategoryIdAndTitle(title, categoryId);
-        model.addAttribute("products",  products);
+
+
+        model.addAttribute("categories", categoryService.findAll());
+        model.addAttribute("products", products);
         model.addAttribute("categoryId", categoryId);
         model.addAttribute("title", title);
-        return "";
+        return "catalog";
     }
 
 

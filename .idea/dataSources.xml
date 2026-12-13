@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DataSourceManagerImpl" format="xml" multifile-model="true">
-    <data-source source="LOCAL" name="postgres@localhost" uuid="2a48b28d-fe5b-4ac6-840d-889188a66df2">
+    <data-source source="LOCAL" name="postgres@localhost" uuid="92ab06f0-f53b-4de8-bdab-fe7a46319c11">
       <driver-ref>postgresql</driver-ref>
       <synchronize>true</synchronize>
       <jdbc-driver>org.postgresql.Driver</jdbc-driver>

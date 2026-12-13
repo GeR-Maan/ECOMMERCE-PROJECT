@@ -2,19 +2,21 @@
 <html lang="ru" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Каталог товаров</title>
 
-    <link rel="stylesheet"
-          th:href="@{/static/css/bootstrap.min.css}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 </head>
 
 <body class="bg-light">
 
 <nav class="navbar navbar-dark bg-dark">
     <div class="container">
-        <a class="navbar-brand fw-bold" th:href="@{/catalog}">
+        <a class="navbar-brand fw-bold"
+           th:href="@{/categories}">
             E-COMMERCE
         </a>
     </div>
@@ -27,7 +29,7 @@
     <!-- Фильтрация и поиск -->
     <div class="card shadow-sm border-0 p-4 mb-4">
 
-        <form th:action="@{/catalog}" method="get">
+        <form th:action="@{/categories}" method="get">
 
             <div class="row g-3 align-items-end">
 
@@ -47,7 +49,7 @@
                         <option th:each="category : ${categories}"
                                 th:value="${category.id}"
                                 th:text="${category.name}"
-                                th:selected="${category.id == selectedCategoryId}">
+                                th:selected="${category.id == categoryId}">
                         </option>
 
                     </select>
@@ -78,7 +80,7 @@
                         Применить
                     </button>
 
-                    <a th:href="@{/catalog}"
+                    <a th:href="@{/categories}"
                        class="btn btn-outline-secondary">
                         Сбросить
                     </a>
@@ -97,15 +99,27 @@
         <span th:text="${#lists.size(products)}"></span>
     </h5>
 
-    <!-- Если товары отсутствуют -->
+    <!-- Пустой результат -->
     <div th:if="${#lists.isEmpty(products)}"
-         class="alert alert-info text-center">
+         class="alert alert-info text-center py-4">
 
-        По выбранным параметрам товары не найдены.
+        <h4 class="fw-bold">
+            Ничего не найдено
+        </h4>
+
+        <p class="mb-3">
+            Попробуйте изменить название товара
+            или выбрать другую категорию.
+        </p>
+
+        <a th:href="@{/categories}"
+           class="btn btn-outline-primary">
+            Сбросить фильтры
+        </a>
 
     </div>
 
-    <!-- Отображение товаров -->
+    <!-- Карточки товаров -->
     <div class="row g-4">
 
         <div class="col-md-4"

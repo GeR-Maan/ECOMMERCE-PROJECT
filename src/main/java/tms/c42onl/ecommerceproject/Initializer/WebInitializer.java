@@ -3,6 +3,7 @@ package tms.c42onl.ecommerceproject.Initializer;
 import org.jspecify.annotations.Nullable;
 import org.springframework.web.servlet.support.AbstractAnnotationConfigDispatcherServletInitializer;
 import tms.c42onl.ecommerceproject.config.HibernateConfiguration;
+import tms.c42onl.ecommerceproject.config.WebConfig;
 
 public class WebInitializer extends AbstractAnnotationConfigDispatcherServletInitializer {
 
@@ -13,7 +14,7 @@ public class WebInitializer extends AbstractAnnotationConfigDispatcherServletIni
 
     @Override
     protected Class<?> @Nullable [] getServletConfigClasses() {
-        return new Class[]{HibernateConfiguration.class};
+        return new Class[]{HibernateConfiguration.class, WebConfig.class};
     }
 
     @Override
