@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<section th:fragment="sellerInfoForm" class="card mt-4">
+
+  <div class="card-header">
+    <h4>О продавце</h4>
+  </div>
+
+  <div class="card-body">
+
+    <form th:action="@{/profile/seller-info}"
+          th:object="${sellerInfoDto}"
+          method="post">
+
+      <div class="mb-3">
+        <label for="businessType" class="form-label">
+          Тип продавца
+        </label>
+
+        <select id="businessType"
+                th:field="*{businessType}"
+                class="form-select">
+
+          <option value="">Выберите тип продавца</option>
+
+          <option value="INDIVIDUAL_ENTREPRENEUR">
+            Индивидуальный предприниматель
+          </option>
+
+          <option value="LEGAL_ENTITY">
+            Юридическое лицо
+          </option>
+        </select>
+
+        <div class="text-danger"
+             th:errors="*{businessType}">
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="businessName" class="form-label">
+          Наименование
+        </label>
+
+        <input type="text"
+               id="businessName"
+               th:field="*{businessName}"
+               class="form-control">
+
+        <div class="text-danger"
+             th:errors="*{businessName}">
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="registrationNumber" class="form-label">
+          Регистрационный номер
+        </label>
+
+        <input type="text"
+               id="registrationNumber"
+               th:field="*{registrationNumber}"
+               class="form-control">
+
+        <div class="text-danger"
+             th:errors="*{registrationNumber}">
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="phone" class="form-label">
+          Контактный телефон
+        </label>
+
+        <input type="tel"
+               id="phone"
+               th:field="*{phone}"
+               class="form-control">
+
+        <div class="text-danger"
+             th:errors="*{phone}">
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">
+          Электронная почта
+        </label>
+
+        <input type="email"
+               id="email"
+               th:field="*{email}"
+               class="form-control">
+
+        <div class="text-danger"
+             th:errors="*{email}">
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary">
+        Сохранить сведения
+      </button>
+
+    </form>
+
+  </div>
+
+</section>
+
+</body>
+</html>
