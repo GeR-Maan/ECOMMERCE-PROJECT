@@ -1,9 +1,12 @@
 package tms.c42onl.ecommerceproject.service;
 
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Controller;
+import org.springframework.stereotype.Service;
 import tms.c42onl.ecommerceproject.model.UserRole;
 
 @Slf4j
+@Service
 public class RoleAccessService {
     public boolean canPublishProduct(UserRole role) {
         String operation = "PUBLISH_PRODUCT";
