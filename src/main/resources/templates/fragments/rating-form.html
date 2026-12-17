@@ -1,0 +1,43 @@
+    <!DOCTYPE html>
+    <html lang="ru" xmlns:th="http://www.thymeleaf.org">
+    <body>
+
+    <div th:fragment="ratingForm(productId, ratingDto)">
+
+        <h3>Оцените товар</h3>
+
+        <form th:action="@{/products/{id}/ratings(id=${productId})}"
+              th:object="${ratingDto}"
+              method="post">
+
+            <label for="value">Ваша оценка:</label>
+
+            <select id="value" th:field="*{value}" required>
+                <option value="">Выберите оценку</option>
+                <option value="1">★</option>
+                <option value="2">★★</option>
+                <option value="3">★★★</option>
+                <option value="4">★★★★</option>
+                <option value="5">★★★★★</option>
+            </select>
+
+            <button type="submit">
+                Сохранить оценку
+            </button>
+
+        </form>
+
+        <p th:if="${ratingSuccess}"
+           th:text="${ratingSuccess}"
+           style="color: green;">
+        </p>
+
+        <p th:if="${ratingError}"
+           th:text="${ratingError}"
+           style="color: red;">
+        </p>
+
+    </div>
+
+    </body>
+    </html>
