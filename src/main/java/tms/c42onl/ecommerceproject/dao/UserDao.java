@@ -6,9 +6,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import tms.c42onl.ecommerceproject.entity.User;
-
 import java.util.List;
 
+//DAO для работы с сущностью User через Hibernate.
 @Repository
 @Transactional
 public class UserDao {

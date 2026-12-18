@@ -25,7 +25,7 @@ import java.time.LocalDate;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-
+//Сущность учётной записи пользователя
 @Table(name = "users")
 public class User {
     @Id

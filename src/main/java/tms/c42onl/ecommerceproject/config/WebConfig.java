@@ -12,11 +12,13 @@ import org.thymeleaf.spring6.templateresolver.SpringResourceTemplateResolver;
 import org.thymeleaf.spring6.view.ThymeleafViewResolver;
 import org.thymeleaf.templatemode.TemplateMode;
 
+//Конфигурация веб-слоя: Spring MVC, Thymeleaf и кодировка UTF-8 для страниц.
 @Configuration
 @EnableWebMvc
 @ComponentScan(basePackages = "tms.c42onl.ecommerceproject.controller")
 public class WebConfig implements WebMvcConfigurer {
 
+    //Ищет HTML-шаблоны в classpath:/webapp/pages/ с расширением .html.
     @Bean
     public SpringResourceTemplateResolver templateResolver(){
         SpringResourceTemplateResolver templateResolver = new SpringResourceTemplateResolver();
@@ -43,6 +45,7 @@ public class WebConfig implements WebMvcConfigurer {
         return viewResolver;
     }
 
+    //BCrypt-энкодер для безопасного хранения паролей
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();

@@ -21,6 +21,7 @@ public class UserController {
     @Autowired
     UserService userService;
 
+    //Показывает пустую форму регистрации.
     @GetMapping
     public String viewAccount(Model model) {
         log.trace("GET /registration: старт подготовки формы регистрации");
@@ -29,6 +30,7 @@ public class UserController {
         return "registration";
     }
 
+    //Обрабатывает отправку формы
     @PostMapping
     public String registerAccount(@Valid @ModelAttribute("user") User user,
                                   BindingResult bindingResult,

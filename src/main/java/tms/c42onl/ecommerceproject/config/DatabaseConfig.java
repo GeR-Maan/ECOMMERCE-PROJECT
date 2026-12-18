@@ -13,11 +13,13 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 import javax.sql.DataSource;
 import java.util.Properties;
 
+//Конфигурация слоя доступа к данным: пул соединений, Flyway, Hibernate и транзакции.
 @Configuration
 @ComponentScan(basePackages = "tms.c42onl.ecommerceproject")
 @EnableTransactionManagement
 public class DatabaseConfig {
 
+    //Пул соединений PostgreSQL. Параметры берутся из VM options или переменных окружения
     @Bean
     public DataSource dataSource() {
         String url = getRequiredSetting("DB_URL");
@@ -32,6 +34,7 @@ public class DatabaseConfig {
         return basicDataSource;
     }
 
+    //Читает настройку из VM options или переменных окружения
     private String getRequiredSetting(String name) {
         String value = System.getProperty(name);
         if (value == null || value.isBlank()) {
@@ -43,6 +46,7 @@ public class DatabaseConfig {
         return value;
     }
 
+    //Фабрика сессий Hibernate. @DependsOn("flyway") гарантирует, что миграции применятся раньше, чем Hibernate
     @Bean
     @DependsOn("flyway")
     public LocalSessionFactoryBean sessionFactory(DataSource dataSource) {
@@ -53,6 +57,7 @@ public class DatabaseConfig {
         return sessionFactory;
     }
 
+    //Менеджер транзакций Spring для Hibernate.
     @Bean
     public HibernateTransactionManager transactionManager(LocalSessionFactoryBean sessionFactory) {
         HibernateTransactionManager transactionManager = new HibernateTransactionManager();
@@ -60,6 +65,7 @@ public class DatabaseConfig {
         return transactionManager;
     }
 
+    //Настройки Hibernate
     private Properties hibernateProperties() {
         Properties properties = new Properties();
         properties.setProperty("hibernate.dialect", "org.hibernate.dialect.PostgreSQLDialect");
@@ -69,6 +75,7 @@ public class DatabaseConfig {
         return properties;
     }
 
+    //Автоматический запуск миграций Flyway при старте приложения.
     @Bean(initMethod = "migrate")
     public Flyway flyway(DataSource dataSource) {
         return Flyway.configure()
