@@ -1,21 +1,4 @@
-//package tms.c42onl.ecommerceproject.dao;
-//
-//import jakarta.persistence.Query;
-//import jakarta.persistence.criteria.CriteriaBuilder;
-//import jakarta.persistence.criteria.CriteriaQuery;
-//import jakarta.persistence.criteria.Predicate;
-//import jakarta.persistence.criteria.Root;
-//import org.hibernate.Session;
-//import org.hibernate.SessionFactory;
-//import org.slf4j.Logger;
-//import org.slf4j.LoggerFactory;
-//import org.springframework.beans.factory.annotation.Autowired;
-//import org.springframework.stereotype.Repository;
-//import tms.c42onl.ecommerceproject.entity.Product;
-//import org.hibernate.query.Query;
-//
-//import java.util.ArrayList;
-//import java.util.List;
+
 package tms.c42onl.ecommerceproject.dao;
 
 import org.hibernate.Session;
