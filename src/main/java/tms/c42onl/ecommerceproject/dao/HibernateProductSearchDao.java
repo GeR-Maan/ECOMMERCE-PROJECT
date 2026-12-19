@@ -30,45 +30,6 @@ import tms.c42onl.ecommerceproject.entity.Product;
 import java.util.List;
 
 // TODO: +
-//@Repository
-//public class HibernateProductSearchDao implements ProductSearchDao{
-//    private static final Logger log = LoggerFactory.getLogger(HibernateProductSearchDao.class);
-//    private final SessionFactory sessionFactory;
-//    @Autowired
-//    public HibernateProductSearchDao(SessionFactory sessionFactory) {
-//        this.sessionFactory = sessionFactory;
-//    }
-//
-//    @Override
-//    public List<Product> searchByTitleAndCategory(String normalizedTitle, Long categoryId) {
-//        log.trace("DAO: готовиться запрос в базу данных на поиск товаров (без текста поиска)");
-//
-//        Session session = sessionFactory.getCurrentSession();
-//        CriteriaBuilder criteriaBuilder = session.getCriteriaBuilder();
-//        CriteriaQuery<Product> query = criteriaBuilder.createQuery(Product.class);
-//        Root<Product> root = query.from(Product.class);
-//
-//        List<Predicate> predicates = new ArrayList<>();
-//
-//        // поиска по названию
-//        if (normalizedTitle != null && !normalizedTitle.isEmpty()){
-//            log.trace("DAO: добавление поиска по названию товара (без учёта регистра)");
-//            String likePattern = "%" + normalizedTitle.toLowerCase() + "%";
-//            Predicate titlePredicate = criteriaBuilder.like(criteriaBuilder.lower(root.get("title")),likePattern);
-//            predicates.add(titlePredicate);
-//        }
-//        if (categoryId != null){
-//            log.trace("DAO:  добавление фильтра по разделу");
-//            Predicate categoryPredicate = criteriaBuilder.equal(root.get("category").get("id"),categoryId);
-//            predicates.add(categoryPredicate);
-//        }
-//        if (!predicates.isEmpty()){
-//            query.where(criteriaBuilder.and(predicates.toArray(new jakarta.persistence.criteria.Predicate[0])));
-//        }
-//        query.orderBy(criteriaBuilder.asc(root.get("id")));
-//        return session.createQuery(query).getResultList();
-//    }
-//}
 @Repository
 public class HibernateProductSearchDao implements ProductSearchDao {
     private static final Logger log = LoggerFactory.getLogger(HibernateProductSearchDao.class);
