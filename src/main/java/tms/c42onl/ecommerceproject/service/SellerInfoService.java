@@ -8,7 +8,7 @@ import tms.c42onl.ecommerceproject.dao.SellerInfoDao;
 import tms.c42onl.ecommerceproject.dto.SellerInfoDto;
 import tms.c42onl.ecommerceproject.entity.SellerInfo;
 import tms.c42onl.ecommerceproject.entity.User;
-import tms.c42onl.ecommerceproject.entity.enums.UserRole;
+import tms.c42onl.ecommerceproject.model.UserRole;
 import tms.c42onl.ecommerceproject.exception.SellerAccessDeniedException;
 import jakarta.validation.Validator;
 import jakarta.validation.ConstraintViolation;
