@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.com">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+</head>
+<body>
+
+<!--Кнопка видна только продавцу -->
+    <a th:if="${canPublish}"
+       th:href="@{/products/new}"
+       class="btn btn-primary">
+        Опубликовать товар
+    </a>
+<!--информация для покупателя -->
+    <div th:if="${isBuyer}">
+        <span class="badge bg-secondary">Вы в режиме покупателя</span>
+    </div>
+
+</body>
+</html>
