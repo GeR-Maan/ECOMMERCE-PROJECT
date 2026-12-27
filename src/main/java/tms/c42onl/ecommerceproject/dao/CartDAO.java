@@ -50,10 +50,10 @@ public class CartDAO {
                 .uniqueResultOptional();
     }
 
-    public Optional<CartItem> findItemByProduct(Long id, Long productId) {
+    public Optional<CartItem> findItemByProduct(Long cartId, Long productId) {
         return getSession()
-                .createQuery("select c from CartItem c where id = :id and c.product.id = :producyId", CartItem.class)
-                .setParameter("id", id)
+                .createQuery("select c from CartItem c where c.cart.id = :cartId and c.product.id = :productId", CartItem.class)
+                .setParameter("cartId", cartId)
                 .setParameter("productId", productId)
                 .uniqueResultOptional();
     }

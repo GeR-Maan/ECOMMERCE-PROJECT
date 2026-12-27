@@ -40,8 +40,9 @@ public class CartService {
             throw new CartNotFoundException("Продукт не найден");
         }
 
-        if(cartDAO.findItemById(productId, user.getCart().getId()).isPresent()){
-            CartItem item = cartDAO.findItemByProduct(productId, user.getCart().getId()).get();
+        Optional<CartItem> existingItem = cartDAO.findItemByProduct(user.getCart().getId(), productId);
+        if (existingItem.isPresent()) {
+            CartItem item = existingItem.get();
             item.setQuantity(item.getQuantity() + 1);
         } else {
             Product product = productById.get();

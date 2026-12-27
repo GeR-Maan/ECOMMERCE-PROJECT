@@ -32,7 +32,7 @@ public class CartController {
                               Authentication authentication) {
         User user = (User) authentication.getPrincipal();
         cartService.addCartItem(id, user);
-        return "redirect:/catalog";
+        return "redirect:/cart";
     }
 
     @PostMapping("/delete")
@@ -40,6 +40,6 @@ public class CartController {
                                  Authentication authentication) {
         User user = (User)authentication.getPrincipal();
         cartService.deleteCartItem(id, user.getCart().getId());
-        return "redirect:/carts";
+        return "redirect:/cart";
     }
 }
