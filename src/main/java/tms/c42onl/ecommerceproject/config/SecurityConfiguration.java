@@ -30,6 +30,8 @@ public class SecurityConfiguration {
                         .requestMatchers(HttpMethod.POST, "/account/delete")
                         .authenticated()
                         .requestMatchers(HttpMethod.GET, "/account")
+                        .authenticated()
+                        .requestMatchers("/cart", "/cart/**")
                         .authenticated())
                 .formLogin(l -> l
                         .loginPage("/login")

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Корзина</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold"
+           th:href="@{/}">
+            E-COMMERCE
+        </a>
+
+        <div class="d-flex gap-2">
+
+            <a th:href="@{/categories}"
+               class="btn btn-outline-light">
+                Каталог
+            </a>
+
+            <a th:href="@{/account}"
+               class="btn btn-outline-light">
+                Личный кабинет
+            </a>
+
+        </div>
+
+    </div>
+</nav>
+
+<main class="container mt-5 mb-5">
+
+    <h1 class="fw-bold mb-4">Корзина</h1>
+
+    <!-- Пустая корзина -->
+    <div th:if="${items == null or #lists.isEmpty(items)}"
+         class="card shadow-sm border-0 rounded-4 p-5 text-center">
+
+        <h3 class="fw-bold mb-3">
+            В корзине пока пусто
+        </h3>
+
+        <p class="text-secondary mb-4">
+            Загляните в каталог и добавьте понравившиеся товары.
+        </p>
+
+        <div>
+            <a th:href="@{/categories}"
+               class="btn btn-primary px-4 py-2">
+                Перейти в каталог
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Содержимое корзины -->
+    <div th:if="${items != null and !#lists.isEmpty(items)}"
+         class="row g-4">
+
+        <!-- Товары -->
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm border-0 rounded-4 p-4">
+
+                <div th:each="item, stat : ${items}">
+
+                    <div class="row align-items-center g-3">
+
+                        <!-- Информация о товаре -->
+                        <div class="col-md-6">
+
+                            <h5 class="fw-bold mb-2"
+                                th:text="${item.product.title}">
+                            </h5>
+
+                            <p class="text-secondary small mb-3"
+                               th:text="${item.product.description}">
+                            </p>
+
+                            <span class="text-secondary"
+                                  th:text="|${item.product.price} BYN / шт.|">
+                            </span>
+
+                        </div>
+
+                        <!-- Количество конкретного товара -->
+                        <div class="col-md-2 text-md-center">
+
+                            <div class="bg-light rounded-3 py-2 px-3
+                                        d-inline-block fw-semibold">
+
+                                <span th:text="${item.quantity}"></span>
+                                шт.
+
+                            </div>
+
+                        </div>
+
+                        <!-- Стоимость и удаление -->
+                        <div class="col-md-4 text-md-end">
+
+                            <h5 class="fw-bold text-success mb-3"
+                                th:text="|${item.product.price * item.quantity} BYN|">
+                            </h5>
+
+                            <form th:action="@{/cart/delete}"
+                                  method="post">
+
+                                <input type="hidden"
+                                       name="id"
+                                       th:value="${item.id}">
+
+                                <button type="submit"
+                                        class="btn btn-outline-danger btn-sm">
+                                    Удалить
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                    <hr th:unless="${stat.last}"
+                        class="my-4">
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Итоговая стоимость -->
+        <div class="col-lg-4">
+
+            <div class="card shadow-sm border-0 rounded-4 p-4">
+
+                <h4 class="fw-bold mb-4">
+                    Сумма заказа
+                </h4>
+
+                <div class="d-flex justify-content-between
+                            align-items-center mb-4">
+
+                    <span class="fs-5 fw-semibold">
+                        Итого
+                    </span>
+
+                    <span class="fs-4 fw-bold text-success"
+                          th:text="|${#aggregates.sum(items.![product.price * quantity])} BYN|">
+                    </span>
+
+                </div>
+
+                <a th:href="@{/categories}"
+                   class="btn btn-primary w-100 py-2">
+                    Продолжить покупки
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>
