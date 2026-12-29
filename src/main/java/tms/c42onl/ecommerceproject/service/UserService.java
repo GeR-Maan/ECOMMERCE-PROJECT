@@ -8,6 +8,8 @@ import org.springframework.transaction.annotation.Transactional;
 import tms.c42onl.ecommerceproject.dao.UserDao;
 import tms.c42onl.ecommerceproject.entity.User;
 
+import java.util.Optional;
+
 @Service
 @Slf4j
 public class UserService {
@@ -37,5 +39,24 @@ public class UserService {
 
         log.debug("Регистрация завершена: status={}", "OK");
         return true;
+    }
+
+    public Optional<User> login(String email, String password) {
+        log.trace("Вход: старт проверки аутентификации");
+        User user = userDao.findByEmail(email);
+        if (user == null) {
+            log.trace("Вход: пользователь не найден");
+            log.debug("Вход отклонён: status={}", "LOGIN_FAILED");
+            return Optional.empty();
+        }
+        log.trace("Вход: пользователь найден, проверка пароля");
+        if (passwordEncoder.matches(password, user.getPassword())) {
+            log.trace("Вход: пароль подтверждён");
+            log.debug("Вход выполнен: status={}", "LOGIN_SUCCESS");
+            return Optional.of(user);
+        }
+        log.trace("Вход: пароль не совпал");
+        log.debug("Вход отклонён: status={}", "LOGIN_FAILED");
+        return Optional.empty();
     }
 }

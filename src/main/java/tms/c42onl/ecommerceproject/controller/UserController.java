@@ -48,7 +48,7 @@ public class UserController {
         if (userService.registerAccount(user)) {
             log.debug("Регистрация завершена: status={}", "SUCCESS");
             log.trace("POST /registration: подготовка редиректа на /login");
-            return "redirect:/registration";
+            return "redirect:/login";
         } else {
             log.debug("Регистрация отклонена: status={}", "DUPLICATE_EMAIL");
             model.addAttribute("error", "Данный email уже существует");

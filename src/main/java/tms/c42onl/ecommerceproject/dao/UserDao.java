@@ -30,7 +30,7 @@ public class UserDao {
         session.remove(user);
     }
 
-    public User findById(long id) {
+    public User findById(Long id) {
         Session session = sessionFactory.getCurrentSession();
         return session.find(User.class, id);
     }
