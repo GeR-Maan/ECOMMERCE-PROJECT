@@ -1,0 +1,11 @@
+<!--
+Кнопка выхода из аккаунта.
+Чтобы подключить на любой странице:
+<div th:replace="~{logout :: logoutButton}"></div>
+-->
+
+<div th:fragment="logoutButton" th:if="${session.userId != null}">
+    <form th:action="@{/logout}" method="post" class="d-inline">
+        <button type="submit" class="btn btn-primary">Выйти из аккаунта</button>
+    </form>
+</div>
